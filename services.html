@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+        <html lang="ru">
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Каталог — POTOLOK ECO | Натяжные потолки в Ташкенте</title>
+
+        <link rel="icon" type="image/png" href="favicon08.jpg">
+        <link rel="apple-touch-icon" href="favicon08.jpg">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+        <style>
+        :root{
+            --bg:#0f1115;
+            --surface:#171a20;
+            --gold:#c6a86b;
+            --text:#f7f7f5;
+            --muted:#b8b8b8;
+            --line:rgba(255,255,255,.08);
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{
+            font-family:Nunito,sans-serif;
+            background:var(--bg);
+            color:var(--text);
+            overflow-x:hidden;
+        }
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            pointer-events:none;
+            background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(198,168,107,.16),transparent 320px);
+            z-index:1;
+        }
+
+        /* Language toggle: default to Russian, hide Uzbek */
+        [data-uz]{display:none;}
+        html.lang-uz [data-ru]{display:none;}
+        html.lang-uz [data-uz]{display:inline;}
+
+        nav{
+            position:fixed;
+            top:20px;
+            left:50%;
+            transform:translateX(-50%);
+            width:min(1200px,92%);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 28px;
+            backdrop-filter:blur(18px);
+            background:rgba(18,18,20,.55);
+            border:1px solid var(--line);
+            border-radius:18px;
+            z-index:1000;
+        }
+
+        .logo img{
+            height:60px;
+            width:auto;
+            display:block;
+            transition:.35s ease;
+        }
+
+        .logo img:hover{
+            transform:scale(1.05);
+        }
+
+        .links{display:flex;gap:32px;align-items:center}
+        .links a{text-decoration:none;color:#ddd;transition:.3s}
+        .links a:hover{color:var(--gold)}
+        .lang-switch{
+            display:flex;
+            gap:6px;
+            border:1px solid var(--line);
+            border-radius:999px;
+            padding:4px;
+        }
+        .lang-switch button{
+            background:transparent;
+            border:none;
+            color:#ddd;
+            padding:6px 12px;
+            border-radius:999px;
+            cursor:pointer;
+            font:600 13px Nunito,sans-serif;
+            transition:.25s;
+        }
+        .lang-switch button.active{background:var(--gold);color:#111;}
+        .nav-toggle{
+            display:none;
+            background:none;
+            border:none;
+            color:#fff;
+            font-size:26px;
+            cursor:pointer;
+            line-height:1;
+        }
+        .cta{
+            padding:12px 22px;
+            background:var(--gold);
+            color:#111;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+        }
+        .hero{
+            min-height:100vh;
+            display:grid;
+            grid-template-columns:1.1fr .9fr;
+            align-items:center;
+            padding:0 8%;
+            position:relative;
+        }
+        .hero h1{
+            font:700 clamp(60px,8vw,110px) Nunito,sans-serif;
+            line-height:.9;
+            margin:20px 0;
+        }
+        .hero p{
+            font-size:18px;
+            color:var(--muted);
+            max-width:620px;
+            line-height:1.8;
+        }
+        .badge{
+            display:inline-flex;
+            padding:8px 16px;
+            border:1px solid rgba(198,168,107,.35);
+            border-radius:999px;
+            color:var(--gold);
+            letter-spacing:2px;
+            text-transform:uppercase;
+            font-size:12px;
+            margin-top: 40px;
+        }
+        .buttons{
+            display:flex;
+            gap:16px;
+            margin-top:40px;
+        }
+        .btn{
+            padding:16px 34px;
+            border-radius:999px;
+            text-decoration:none;
+            font-weight:600;
+            transition:.35s;
+        }
+        .primary{background:var(--gold);color:#111;}
+        .secondary{
+            border:1px solid var(--line);
+            color:white;
+        }
+        .hero-stats{
+            justify-self:end;
+            width:380px;
+            display:flex;
+            flex-direction:column;
+            gap:26px;
+        }
+        .stat-float{
+            display:flex;
+            align-items:center;
+            gap:22px;
+            padding:26px 30px;
+            background:rgba(255,255,255,.05);
+            backdrop-filter:blur(20px);
+            border:1px solid var(--line);
+            border-radius:24px;
+            box-shadow:0 20px 50px rgba(0,0,0,.35);
+            animation:floatCard 5s ease-in-out infinite;
+            transition:.35s;
+        }
+        .stat-float:hover{
+            border-color:var(--gold);
+            transform:translateY(-8px) !important;
+            box-shadow:0 25px 60px rgba(198,168,107,.25);
+        }
+        .stat-float-1{ margin-right:60px; animation-delay:0s; }
+        .stat-float-2{ margin-left:60px; animation-delay:1.4s; }
+        .stat-float-3{ margin-right:30px; animation-delay:2.8s; }
+        .stat-float h2{
+            font:600 32px Nunito,sans-serif;
+            color:var(--gold);
+            margin-bottom:4px;
+        }
+        .stat-float p{
+            color:var(--muted);
+            font-size:14px;
+            line-height:1.4;
+        }
+        @keyframes floatCard{
+            0%,100%{ transform:translateY(0); }
+            50%{ transform:translateY(-10px); }
+        }
+
+        .trust-bar{
+            padding:28px 8%;
+            display:flex;
+            justify-content:space-between;
+            gap:20px;
+            flex-wrap:wrap;
+            background:#13161b;
+            border-top:1px solid rgba(255,255,255,.08);
+            border-bottom:1px solid rgba(255,255,255,.08);
+        }
+        .trust-item{
+            color:#d6d6d6;
+            letter-spacing:1px;
+            font-size:14px;
+        }
+
+        .services{
+    padding:140px 8%;
+    background:#0f1115;
+}
+
+.section-title{
+    font:600 48px Nunito,sans-serif;
+    line-height:1.15;
+}
+
+.section-sub{
+    margin-top:18px;
+    max-width:640px;
+    color:var(--muted);
+    line-height:1.8;
+    font-size:16px;
+}
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-auto-rows:220px;
+    gap:24px;
+    margin-top:60px;
+}
+
+.service:nth-child(1){ grid-column:1 / 3; grid-row:1 / 3; }
+.service:nth-child(2){ grid-column:3 / 4; grid-row:1 / 2; }
+.service:nth-child(3){ grid-column:3 / 4; grid-row:2 / 3; }
+.service:nth-child(4){ grid-column:1 / 2; grid-row:3 / 4; }
+.service:nth-child(5){ grid-column:2 / 3; grid-row:3 / 4; }
+.service:nth-child(6){ grid-column:3 / 4; grid-row:3 / 4; }
+.service:nth-child(7){ grid-column:2 / 4; grid-row:4 / 6; }
+.service:nth-child(8){ grid-column:1 / 2; grid-row:4 / 5; }
+.service:nth-child(9){ grid-column:1 / 2; grid-row:5 / 6; }
+
+.service{
+    position:relative;
+    overflow:hidden;
+    border-radius:24px;
+    cursor:pointer;
+}
+
+.service img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.8s;
+}
+
+.service:hover img{
+    transform:scale(1.1);
+}
+
+.service-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,.85),
+        transparent 55%
+    );
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+
+    padding:24px;
+}
+
+.service-overlay h3{
+    font-family:Nunito,sans-serif;
+    font-size:22px;
+    margin-bottom:4px;
+}
+
+.stars{
+    display:none;
+}
+
+.service-overlay p{
+    color:#d6d6d6;
+    font-size:14px;
+    font-weight:500;
+    margin-bottom:0;
+}
+
+.service-overlay a{
+    display:none;
+}
+
+        .timeline{padding:120px 8%;background:#0f1115;color:#fff}
+        .timeline-list{margin-top:60px;display:grid;gap:30px}
+        .step{display:flex;gap:24px;align-items:flex-start;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.08)}
+        .step-number{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#c6a86b;color:#111;font-weight:700}
+        .step h3{margin-bottom:8px;font-size:24px}
+        .step p{color:#bfbfbf;line-height:1.8}
+
+        .portfolio{
+            padding:120px 8%;
+            background:#111418;
+        }
+        .portfolio-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:end;
+            margin-bottom:60px;
+            gap:30px;
+            flex-wrap:wrap;
+        }
+        .portfolio-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+            grid-auto-rows:340px;
+            gap:24px;
+        }
+        .project{
+            position:relative;
+            overflow:hidden;
+            border-radius:24px;
+            cursor:pointer;
+        }
+        .project img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            transition:transform .7s;
+        }
+        .project:hover img{
+            transform:scale(1.08);
+        }
+        .project::after{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.1));
+            opacity:0;
+            transition:.45s;
+        }
+        .project:hover::after{
+            opacity:1;
+        }
+        .overlay{
+            position:absolute;
+            left:28px;
+            bottom:24px;
+            z-index:2;
+            color:#fff;
+            opacity:0;
+            transform:translateY(12px);
+            transition:.45s;
+        }
+        .project:hover .overlay{
+            opacity:1;
+            transform:translateY(0);
+        }
+        .overlay h3{
+            font:600 34px Nunito,sans-serif;
+            margin-bottom:6px;
+        }
+        .overlay p{
+            opacity:.8;
+        }
+
+        .stats-section,.why-section,.reviews{
+            padding:120px 8%;
+            background:#13161b;
+            color:#fff;
+        }
+        .stats-grid{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:30px;
+            margin-top:60px;
+        }
+        .stat-card{
+            background:#1b1f26;
+            padding:40px;
+            border-radius:24px;
+            text-align:center;
+            border:1px solid rgba(255,255,255,.08);
+            transition:.3s;
+        }
+        .stat-card:hover{
+            transform:translateY(-8px);
+            border-color:#c6a86b;
+        }
+        .stat-card h2{
+            font-size:58px;
+            color:#c6a86b;
+            margin-bottom:10px;
+        }
+        .why-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:24px;
+            margin-top:60px;
+        }
+        .why-card{
+            padding:35px;
+            border-radius:24px;
+            background:rgba(255,255,255,.04);
+            backdrop-filter:blur(12px);
+            border:1px solid rgba(255,255,255,.08);
+        }
+        .review-slider{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:24px;
+            margin-top:60px;
+        }
+        .review{
+            padding:35px;
+            background:#1b1f26;
+            border-radius:24px;
+            border:1px solid rgba(255,255,255,.08);
+        }
+
+        .faq,.contact,.footer{
+            padding:120px 8%;
+            background:#0f1115;
+            color:#fff;
+        }
+        .faq-item{
+            margin-bottom:20px;
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:18px;
+            overflow:hidden;
+        }
+        .faq-q{
+            padding:22px;
+            font-weight:600;
+            background:#171a20;
+            cursor:pointer;
+        }
+        .faq-a{
+            padding:22px;
+            display:none;
+            color:#bfbfbf;
+        }
+        .contact-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:60px;
+            margin-top:60px;
+        }
+        .contact-form input,
+        .contact-form textarea{
+            width:100%;
+            padding:18px;
+            margin-bottom:18px;
+            background:#171a20;
+            border:1px solid rgba(255,255,255,.08);
+            color:#fff;
+            border-radius:16px;
+        }
+        .footer{
+            text-align:center;
+            border-top:1px solid rgba(255,255,255,.08);
+        }
+
+        .contact{
+            padding:140px 8%;
+            background:#0f1115;
+        }
+        .contact-container{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:80px;
+            align-items:center;
+        }
+        .contact-right{
+            display:flex;
+            flex-direction:column;
+            gap:25px;
+        }
+        .contact-card{
+            display:flex;
+            align-items:center;
+            gap:25px;
+            padding:30px;
+            border-radius:24px;
+            text-decoration:none;
+            color:white;
+            background:rgba(255,255,255,.05);
+            backdrop-filter:blur(20px);
+            border:1px solid rgba(255,255,255,.08);
+            transition:.35s;
+        }
+        .contact-card:hover{
+            transform:translateY(-8px);
+            border-color:#c6a86b;
+            box-shadow:0 25px 60px rgba(198,168,107,.2);
+        }
+        /* Renamed from a duplicate .icon so contact icons (70px) no longer
+        override the 64px service icons defined above */
+        .contact-icon{
+            width:70px;
+            height:70px;
+            border-radius:18px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:32px;
+            background:rgba(198,168,107,.15);
+        }
+        .contact-card h3{
+            font-size:26px;
+            margin-bottom:6px;
+        }
+        .contact-card p{
+            color:#bdbdbd;
+        }
+
+        .cta-section{
+            position:relative;
+            padding:180px 8%;
+            overflow:hidden;
+            text-align:center;
+            background:#0b0d11;
+        }
+        .cta-bg{
+            position:absolute;
+            width:700px;
+            height:700px;
+            background:#c6a86b22;
+            filter:blur(120px);
+            left:50%;
+            top:50%;
+            transform:translate(-50%,-50%);
+            border-radius:50%;
+            animation:floatGlow 8s ease-in-out infinite;
+        }
+        @keyframes floatGlow{
+            0%,100%{transform:translate(-50%,-50%) scale(1);}
+            50%{transform:translate(-50%,-50%) scale(1.15);}
+        }
+        .cta-content{
+            position:relative;
+            z-index:2;
+            max-width:900px;
+            margin:auto;
+        }
+        .cta-small{
+            letter-spacing:5px;
+            text-transform:uppercase;
+            color:#c6a86b;
+            margin-bottom:20px;
+            font-size:13px;
+        }
+        .cta-content h2{
+            font-family:Nunito,sans-serif;
+            font-size:clamp(50px,8vw,95px);
+            line-height:1;
+            margin-bottom:30px;
+        }
+        .cta-content p{
+            font-size:18px;
+            line-height:1.8;
+            color:#bbbbbb;
+            max-width:650px;
+            margin:auto;
+            margin-bottom:50px;
+        }
+        .cta-buttons{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+        .gold-btn{
+            padding:18px 42px;
+            background:#c6a86b;
+            color:#111;
+            border-radius:999px;
+            text-decoration:none;
+            font-weight:700;
+            transition:.35s;
+        }
+        .gold-btn:hover{
+            transform:translateY(-6px);
+            box-shadow:0 20px 50px rgba(198,168,107,.35);
+        }
+        .outline-btn{
+            padding:18px 42px;
+            border:1px solid rgba(255,255,255,.15);
+            border-radius:999px;
+            text-decoration:none;
+            color:white;
+            transition:.35s;
+        }
+        .outline-btn:hover{
+            background:white;
+            color:black;
+        }
+
+        @media(max-width:900px){
+            .portfolio-grid{grid-template-columns:1fr;grid-auto-rows:280px;}
+            .service-grid{
+                grid-template-columns:repeat(2,1fr);
+                grid-auto-rows:220px;
+            }
+            .service{
+                grid-column:auto !important;
+                grid-row:span 1 !important;
+            }
+            .service:nth-child(1),
+            .service:nth-child(7){
+                grid-column:1 / 3 !important;
+            }
+            .contact-container{grid-template-columns:1fr;}
+            .contact-grid{grid-template-columns:1fr;}
+            .stats-grid{grid-template-columns:1fr 1fr;}
+        }
+        @media(max-width:600px){
+            .stats-grid{grid-template-columns:1fr;}
+        }
+
+        /* --- Mobile nav (hamburger menu) --- */
+        @media(max-width:860px){
+            nav{
+                flex-wrap:wrap;
+                padding:16px 20px;
+            }
+            .nav-toggle{
+                display:block;
+                order:2;
+            }
+            .cta{
+                order:3;
+                padding:10px 16px;
+                font-size:13px;
+            }
+            .links{
+                display:none;
+                flex-direction:column;
+                align-items:flex-start;
+                width:100%;
+                gap:16px;
+                margin-top:16px;
+                padding-top:16px;
+                border-top:1px solid var(--line);
+                order:4;
+            }
+            .links.open{
+                display:flex;
+            }
+            .lang-switch{
+                align-self:flex-start;
+            }
+        }
+
+        /* --- Mobile hero: stack instead of side-by-side --- */
+        @media(max-width:900px){
+            .hero{
+                grid-template-columns:1fr;
+                min-height:auto;
+                padding:150px 6% 80px;
+                gap:50px;
+            }
+            .hero-stats{
+                justify-self:stretch;
+                width:100%;
+            }
+            .stat-float-1,.stat-float-2,.stat-float-3{
+                margin-left:0;
+                margin-right:0;
+            }
+            .buttons{
+                flex-wrap:wrap;
+            }
+        }
+
+        /* --- Mobile section spacing/typography --- */
+        @media(max-width:700px){
+            .services,.timeline,.portfolio,.stats-section,.why-section,.reviews,.contact,.cta-section{
+                padding:80px 6%;
+            }
+            .section-title{
+                font-size:36px;
+            }
+            .cta-content h2{
+                font-size:42px;
+            }
+            .trust-bar{
+                justify-content:center;
+                text-align:center;
+                padding:24px 6%;
+            }
+            .contact-card{
+                flex-wrap:wrap;
+            }
+        }
+
+        @media(max-width:480px){
+            .service-grid,.why-grid,.review-slider{
+                grid-template-columns:1fr;
+            }
+            .service{
+                grid-column:1 / 2 !important;
+                grid-row:span 1 !important;
+            }
+            .stat-card h2{
+                font-size:42px;
+            }
+        }
+
+        /* --- Shared sub-page header (services.html / contacts.html) --- */
+        .page-header{
+            padding:170px 8% 40px;
+            text-align:center;
+        }
+        .page-header .badge{
+            margin:0 auto 24px;
+        }
+        .page-header h1{
+            font:700 clamp(42px,6vw,72px) Nunito,sans-serif;
+            line-height:1.05;
+            margin-bottom:18px;
+        }
+        .page-header p{
+            color:var(--muted);
+            max-width:620px;
+            margin:0 auto;
+            font-size:18px;
+            line-height:1.8;
+        }
+
+        /* --- Full services catalog grid (services.html) --- */
+        .full-service-grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:28px;
+            margin-top:60px;
+            padding:0 8% 140px;
+        }
+        .full-service{
+            position:relative;
+            overflow:hidden;
+            border-radius:24px;
+            height:340px;
+            cursor:pointer;
+        }
+        .full-service img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            transition:.8s;
+        }
+        .full-service:hover img{
+            transform:scale(1.08);
+        }
+        .full-service-overlay{
+            position:absolute;
+            inset:0;
+            background:linear-gradient(to top, rgba(0,0,0,.88), transparent 55%);
+            display:flex;
+            flex-direction:column;
+            justify-content:flex-end;
+            padding:26px;
+        }
+        .full-service-overlay h3{
+            font-size:22px;
+            margin-bottom:4px;
+        }
+        .full-service-overlay p{
+            color:#d6d6d6;
+            font-size:14px;
+        }
+        @media(max-width:900px){
+            .full-service-grid{grid-template-columns:repeat(2,1fr);}
+        }
+        @media(max-width:600px){
+            .full-service-grid{grid-template-columns:1fr;padding:0 6% 80px;}
+            .page-header{padding:150px 6% 30px;}
+        }
+        /* --- Homepage condensed services teaser (3 items, links to services.html) --- */
+        .teaser-grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:28px;
+            margin-top:60px;
+        }
+        .teaser-more{
+            display:flex;
+            justify-content:center;
+            margin-top:50px;
+        }
+        @media(max-width:900px){
+            .teaser-grid{grid-template-columns:repeat(2,1fr);}
+        }
+        @media(max-width:600px){
+            .teaser-grid{grid-template-columns:1fr;}
+        }
+        </style>
+        <body>
+
+        <nav>
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo088.png" alt="POTOLOK ECO">
+            </a>
+        </div>
+
+        <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+
+        <div class="links" id="nav-links">
+            <a href="index.html#top">Главная</a>
+                <a href="index.html#projects">Проекты</a>
+                    <a href="services.html">Каталог</a>
+                            <a href="contacts.html">Контакты</a>
+                 <div class="lang-switch">
+              <button type="button" data-set-lang="ru" class="active">RU</button>
+            <button type="button" data-set-lang="uz">UZ</button>
+            </div>
+          </div>
+        </nav>
+             <section class="page-header">
+               <div class="badge">Stretch Ceilings</div>
+        <h1>
+            <span data-ru>Каталог</span>
+            <span data-uz>Katalog</span>
+        </h1>
+     <p>
+         <span data-ru>Подберите идеальное решение для вашего интерьера из нашей коллекции современных натяжных потолков.</span>
+
+          <span data-uz>Interyeringiz uchun zamonaviy tarang shiftlar kolleksiyamizdan eng mos yechimni tanlang.</span>
+     </p>
+        </section>
+
+        <div class="full-service-grid">
+
+            <div class="full-service">
+                <img src="mobilnaya-versiya-matovyj.jpg" alt="Матовые потолки">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Матовые потолки</span><span data-uz>Mat shiftlar</span></h3>
+                    <p>от 120 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="satinovye-natyazhnye-potolki_5c211fad4763e.jpg" alt="Сатиновые потолки">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Сатиновые потолки</span><span data-uz>Satin shiftlar</span></h3>
+                    <p>от 130 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="glyantsiviye.jpg" alt="Глянцевые потолки">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Глянцевые потолки</span><span data-uz>Yaltiroq shiftlar</span></h3>
+                    <p>от 135 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="tkanevye-natyazhnye-potolki(1).jpg" alt="Тканевые потолки">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Тканевые потолки</span><span data-uz>Matoli shiftlar</span></h3>
+                    <p>от 175 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="tenevoi-natyazhnoi-potolok-v-interere-diza-21.jpg" alt="Теневые потолки">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Теневые потолки</span><span data-uz>Soyali shiftlar</span></h3>
+                    <p>от 180 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="paryashi-potolok.jpg" alt="Парящие потолки">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Парящие потолки</span><span data-uz>Suzuvchi shiftlar</span></h3>
+                    <p>от 190 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="svetoviy-lini.jpg" alt="Световые линии">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Световые линии</span><span data-uz>Yorug'lik chiziqlari</span></h3>
+                    <p>от 220 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="svetovue_potolki_design_group_foto_3.webp"Световой потолок (полный засвет)">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Световой потолок (полный засвет)</span><span data-uz>To'liq yoritilgan shift</span></h3>
+                    <p>от 260 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="magnitnyj-trekovyj-shinoprovod.webp" alt="Магнитные трековые системы">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Магнитные трековые системы</span><span data-uz>Magnit trek tizimlari</span></h3>
+                    <p>от 240 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="nish.jpg" alt="Ниша под скрытый карниз">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Ниша под скрытый карниз</span><span data-uz>Yashirin karniz uchun nisha</span></h3>
+                    <p>от 165 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="natjazhnie-potolki-foto.jpg" alt="Фотопечать">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Фотопечать</span><span data-uz>Foto chop</span></h3>
+                    <p>от 210 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="diploma.png" alt="Двухуровневые потолки">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Двухуровневые потолки</span><span data-uz>Ikki pog'onali shiftlar</span></h3>
+                    <p>от 250 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="reznoy-natyazhnoy-potolok-apply-p17-2-500x500.jpeg" alt="Резные потолки (Apply)">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Резные потолки (Apply)</span><span data-uz>Kesma shiftlar (Apply)</span></h3>
+                    <p>от 280 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="purple-ceilings_gal_9.jpg" alt="Цветные потолки">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Цветные потолки</span><span data-uz>Rangli shiftlar</span></h3>
+                    <p>от 200 000 сум / м²</p>
+                </div>
+            </div>
+
+            <div class="full-service">
+                <img src="office.jpg" alt="Коммерческие натяжные потолки">
+                <div class="full-service-overlay">
+                    <h3><span data-ru>Коммерческие натяжные потолки</span><span data-uz>Tijorat shiftlari</span></h3>
+                    <p>от 150 000 сум / м²</p>
+                </div>
+            </div>
+
+        </div>
+        <section class="cta-section">
+
+        <div class="cta-bg"></div>
+
+        <div class="cta-content">
+       <p class="cta-small">
+        <span data-ru>Премиальные натяжные потолки</span>
+        <span data-uz>Premium tarang shiftlar</span>
+        </p>
+
+        <h2>
+        <span data-ru>Преобразите свой интерьер уже сегодня</span>
+        <span data-uz>Interyeringizni bugunoq yangilang</span>
+        </h2>
+
+
+        <div class="cta-buttons">
+
+        <a href="contacts.html" class="gold-btn">
+        <span data-ru>Связаться с нами →</span>
+        <span data-uz>Biz bilan bog'laning →</span>
+        </a>
+
+        </div>
+
+        </div>
+
+        </section>
+        <script>
+        document.addEventListener("mousemove", e => {
+            document.body.style.setProperty("--x", e.clientX + "px");
+            document.body.style.setProperty("--y", e.clientY + "px");
+        });
+
+        // Mobile hamburger menu
+        const navToggle = document.querySelector(".nav-toggle");
+        const navLinks = document.getElementById("nav-links");
+        if (navToggle && navLinks) {
+            navToggle.addEventListener("click", () => {
+                const isOpen = navLinks.classList.toggle("open");
+                navToggle.setAttribute("aria-expanded", String(isOpen));
+                navToggle.textContent = isOpen ? "✕" : "☰";
+            });
+            navLinks.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", () => {
+                    navLinks.classList.remove("open");
+                    navToggle.setAttribute("aria-expanded", "false");
+                    navToggle.textContent = "☰";
+                });
+            });
+        }
+
+        // Language toggle (RU / UZ)
+        document.querySelectorAll("[data-set-lang]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const lang = btn.getAttribute("data-set-lang");
+                document.documentElement.classList.toggle("lang-uz", lang === "uz");
+                document.documentElement.lang = lang;
+                document.querySelectorAll("[data-set-lang]").forEach(b =>
+                    b.classList.toggle("active", b === btn)
+                );
+            });
+        });
+        </script>
+
+        </body>
+        </html>
